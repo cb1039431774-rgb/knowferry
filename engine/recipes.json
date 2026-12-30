@@ -1,0 +1,17 @@
+[
+  {
+    "id":"7zr","kind":"tool","version":"26.06","entry":"7zr.exe",
+    "platform":"win32","architectures":["x64"],"abi":"x86-WOW64",
+    "license":"Igor Pavlov, LZMA SDK 26.06, public domain. 7z archives only.",
+    "source":"https://github.com/ip7z/7zip/releases/download/26.06/7zr.exe",
+    "notice":"https://www.7-zip.org/sdk.html",
+    "reviewer":"portable-v1","authorized":true,"mode":"portable","needs":[],
+    "roots":[],
+    "files":[{"name":"7zr.exe","bytes":600064,"sha256":"e80db2dad715a6c5adabe292d31ed54e11f4e9b99ca349827b50573b175891bc"}],
+    "probe":[
+      {"args":["a","-t7z","-bd","check.7z","sample.txt"],"expect":"Everything is Ok"},
+      {"args":["t","check.7z"],"expect":"Everything is Ok"},
+      {"args":["x","-so","check.7z","sample.txt"],"expect":"$sample"}
+    ]
+  }
+]

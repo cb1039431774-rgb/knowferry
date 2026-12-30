@@ -1,0 +1,5 @@
+* text=auto eol=lf
+# Preserve CRLF in both source archives and Windows checkouts.
+*.cmd -text
+*.png binary
+

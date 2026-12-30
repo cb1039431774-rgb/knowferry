@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'">
+<title>知迁 KnowFerry · 开始使用 / Getting started</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f7f4;color:#143b33;font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1100px;margin:auto;padding:0 30px 50px}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:22px 0}
+header b{letter-spacing:.5px}a{color:#11674f;text-underline-offset:4px}a:hover{color:#104735}
+h1,h2,p{margin:0 0 12px}h1{font-size:clamp(26px,4vw,39px);line-height:1.35}h2{font-size:22px;line-height:1.4}
+.hero{color:white;background:#113b33;border-radius:22px;padding:32px 36px}
+.hero p{color:#d3e8e0;max-width:820px}.hero small{color:#95edc1;font-weight:600;letter-spacing:2px}
+.hero code{background:#214f43}.line{margin:18px 0;font-size:15px}
+article,details{margin:14px 0;background:white;border:1px solid #d7e5dd;border-radius:16px;padding:24px}
+article{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center}
+article span{color:#10745a;font-size:14px;letter-spacing:1px;font-weight:700}
+figure{margin:0;text-align:center}img{display:block;width:100%;border-radius:9px;border:1px solid #dfeae4}
+figure img.note{max-width:330px;margin:auto}figcaption{font-size:13px;color:#57736a;margin-top:7px}
+code{font-family:Consolas,monospace;overflow-wrap:anywhere;background:#e8f1ed;padding:2px 5px;border-radius:4px}
+summary{cursor:pointer;font-weight:bold}details p,details h2{margin-top:16px}
+blockquote{border-left:3px solid #1c946d;background:#eaf7f0;margin:14px 0 0;padding:12px 15px;overflow-wrap:anywhere}
+footer{justify-content:start;gap:18px;font-size:14px}
+@media(max-width:760px){main{padding:0 14px 30px}.hero,article,details{padding:18px}article{grid-template-columns:1fr;gap:8px}}
+</style>
+</head>
+<body>
+<main>
+<header><b>知迁 KnowFerry</b><a href="#en">English quick start ↓</a></header>
+<section class="hero"><small>WINDOWS x64　 /　BETA 1</small>
+<h1>换一台电脑，不必重新教一遍 AI。</h1>
+<p>在 GitHub 的 Releases 中找到 v0.1.0-beta.1，从 Assets 下载 <code>knowferry-v0.1.0-beta.1-windows-x64.zip</code>。把压缩包完整解压到同步目录之外，再双击同一文件夹的 <code>Start.cmd</code>。本页是离线教程，可随时重新打开。</p>
+</section>
+<p class="line"><b>开始前</b>　准备一个在两端自动双向同步的空文件夹。百度网盘同步空间已完成实体双机实测，其他同步方式尚未验证。需要 Node.js 24。若启动时提示缺少，请从<a href="https://nodejs.org/download/release/latest-v24.x/">官方下载目录</a>选择 Windows x64 MSI 并安装。</p>
+<article><div><span>01　第一台电脑</span><h2>选定自己的同步目录</h2>
+<p>在同步空间新建一个专用文件夹，例如 <code>MyNotes</code>。在面板选择「新建知识库」，点「选择文件夹」，选中它并确认安装。</p>
+<p>知迁沿用 <code>OpenKnowledge-Beta</code> 目录和 <code>open-knowledge-beta</code> 接入标识，已有配对继续有效。后台会随当前用户登录启动。每个 Windows 用户只能配置一个空间，设置后无法在面板直接换目录。</p></div>
+<figure><a href="docs/images/setup.png"><img src="docs/images/setup.png" alt="新建知识库向导"></a><figcaption>点图查看原尺寸</figcaption></figure></article>
+<article><div><span>02　第二台电脑</span><h2>等文件到达，再加入知识库</h2>
+<p>等第二台的 <code>MyNotes\OpenKnowledge-Beta\space.bin</code> 完整下载，在这台电脑打开同一版本，选择「加入已有知识库」。仍然选 <code>MyNotes</code>，即程序自动创建的子目录的上一级。</p>
+<p>在第一台点击「查看配对码」，直接在第二台输入并确认。配对码长期有效，持有人可以读写资料。切勿分享截图或存入同步目录。</p></div>
+<figure><a href="docs/images/join.png"><img src="docs/images/join.png" alt="加入向导，配对码为空"></a><figcaption>首次配对后，可关闭面板让后台继续工作</figcaption></figure></article>
+<article><div><span>03　按需读取</span><h2>从一条虚构笔记开始</h2>
+<p>在第一台选「资料库 → 长期记忆 → 新增资料」。填入编号 <code>travel-notes</code>，参考右图写一句整理偏好，点「保存资料」。</p>
+<p>等第二台面板能读到正文后，点击「安装接入 Skill」。在新的 Codex 会话中输入下面的请求。</p>
+<blockquote>请用 open-knowledge-beta 只读取 memory/travel-notes，按其中的格式整理这段虚构笔记。“5 月 6 日，在湖边看到第一只归巢的燕子。”</blockquote>
+</div><figure><a href="docs/images/note.png"><img class="note" src="docs/images/note.png" alt="新增长期记忆的虚构草稿"></a><figcaption>教学用未保存草稿，不含现场验收正文</figcaption></figure></article>
+<details><summary>为什么两台电脑的内容还不一致？</summary>
+<p>先检查两台电脑的同步客户端是否正常运行、是否选择同一层目录、文件是否已下载到本地。再打开「已接入设备 → 发起双机核对」。回执仅确认核对请求的应答，特定经验是否已到达，请在另一台打开正文确认。</p>
+<p>若同一条目有多个版本，请先保存需保留的文字，再打开「冲突」核对并选择。不要直接删除同步文件。</p></details>
+<details><summary>工具恢复、隐私与停用</summary>
+<p>仅支持已审核组件，本版只有独立的 7zr 26.06。初始副本需自行从<a href="https://www.7-zip.org/download.html">官方来源</a>取得。程序会核对文件。清单不代表已经安装或获得授权。</p>
+<p>交换文件加密，本机正文和备份为明文。程序默认不向开发者回传资料。主动交给 Codex 的内容可能发往所配置的模型服务。</p>
+<p>点「暂停同步」可以暂时停止本机收发。点「安全回退」会停用本机后台、移走匹配的登录项，保留资料和历史。已发出的配对码仍有效。遇到读取故障时请保留原件和备份。</p>
+<a href="docs/images/rollback.png">查看故障回退界面示例</a>（按 RC2 隔离环境的既有记录离线呈现，本次未重新执行回退。）</details>
+<section id="en" lang="en">
+<h2>English quick start</h2>
+<p>KnowFerry uses a Chinese interface. Download <code>knowferry-v0.1.0-beta.1-windows-x64.zip</code> from Releases → v0.1.0-beta.1 → Assets. Use Windows x64 with Node.js 24. Extract the full archive outside your sync folder and double-click <code>Start.cmd</code>. The steps below correspond to the screenshots above.</p>
+<ol><li>On PC A choose <b>新建知识库</b> (Create). Select a dedicated local folder that already syncs both ways, such as <code>MyNotes</code>.</li>
+<li>Wait for <code>MyNotes\OpenKnowledge-Beta\space.bin</code> on PC B. Choose <b>加入已有知识库</b> (Join), select <code>MyNotes</code> and enter the code from <b>查看配对码</b> on PC A. Keep this long-lived code private.</li>
+<li>Choose <b>安装接入 Skill</b> (Install integration skill). In a new Codex session, ask the skill to read a specific local entry. For example, “Use open-knowledge-beta to read agent/atlas and explain the fictional assistant’s role.”</li></ol>
+<p>Two physical PCs were verified with Baidu Netdisk. Other sync methods remain unverified. Tool recovery is limited to reviewed components, currently standalone 7zr 26.06. Local notes and backups are plaintext. The project collects no telemetry. Requested content may reach the model service used by Codex.</p>
+<p>Select <b>暂停同步</b> to pause, <b>恢复同步</b> to resume, or <b>安全回退</b> to disable this installation while keeping the local files and history.</p></section>
+<footer><a href="docs/GUIDE.zh-CN.md">完整手册</a><a href="docs/GUIDE.en.md">Full guide</a><a href="docs/ACCEPTANCE.md">双机验收记录</a><a href="PRIVACY.md">隐私说明</a><a href="THIRD_PARTY.md">第三方说明</a><a href="LICENSE">MIT</a><a href="RELEASE.md">Release notes</a></footer>
+</main></body></html>

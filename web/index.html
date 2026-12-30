@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>知迁 KnowFerry · Beta 1 · 个人中央知识库</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/app.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap row mast">
+      <div class="brand">
+        <svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="12" fill="#83e3bc"/>
+          <path d="M7 10c6 0 9 1 12 4v17c-3-3-6-4-12-4zm26 0c-6 0-9 1-12 4v17c3-3 6-4 12-4z" fill="#103e38"/>
+          <path d="M15 16l-5-1m5 5-5-1m20-4-5 1" stroke="#9af2ce" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <div><b>知迁 KnowFerry · Beta 1</b><small>换一台电脑，不必重新教一遍 AI。</small></div>
+      </div>
+      <div class="sync">
+        <span id="status" role="status">正在连接本机</span>
+        <button id="refresh" type="button" aria-label="刷新本机状态" title="刷新本机状态">
+          <svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="2" aria-hidden="true"><path d="M21 11a9 9 0 1 0-2 7M21 4v7h-7"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>请在浏览器中启用 JavaScript，再双击 Start.cmd 打开控制面板。</noscript>
+    <div class="alert" role="alert" id="fault" hidden></div>
+    <div class="alert good" role="status" id="notice" hidden></div>
+    <section id="setup" class="panel onboarding" aria-labelledby="welcome" hidden>
+      <div class="guide">
+        <strong>首次设置</strong>
+        <h1 id="welcome">连接你的知识库</h1>
+        <p>选一个你常用的同步文件夹。以后登录 Windows 时，知识库会自动在后台运行。</p>
+        <svg viewBox="0 0 300 178" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="150" cy="148" rx="142" ry="15" fill="#bcdace"/>
+          <path d="M52 85V53q0-14 14-14h169q14 0 14 14v32" stroke="#447c68" stroke-width="2" stroke-dasharray="3 7"/>
+          <g stroke="#185846" stroke-width="2.5">
+            <path d="M109 67V25q0-6 6-6h21l11 9h39q6 0 6 6v33Z" fill="#3e9675"/>
+            <path d="m109 67-5-27q-1-5 4-5h84q5 0 4 5l-5 27q-1 4-6 4h-70q-5 0-6-4Z" fill="#73d8aa"/>
+            <rect x="15" y="85" width="86" height="55" rx="6" fill="#f7fffb"/>
+            <path d="M7 140h102l-4 8H11Z" fill="#74c6a8"/>
+            <rect x="195" y="75" width="99" height="62" rx="7" fill="#f7fffb"/>
+            <path d="M239 137h11l2 11h-15Zm-10 11h31" fill="#74c6a8"/>
+            <path d="M123 103h53l-9-8m9 23h-53l9 8"/>
+          </g>
+          <g fill="#29785e">
+            <path id="book" d="M39 99q12-1 18 5v23q-8-5-18-4Zm38 0q-12-1-18 5v23q8-5 18-4Z"/>
+            <path transform="translate(186 -6)" d="M39 99q12-1 18 5v23q-8-5-18-4Zm38 0q-12-1-18 5v23q8-5 18-4Z"/>
+          </g>
+          <path d="M149 43v19m-9-10h19" stroke="white" stroke-width="3"/>
+          <path d="m223 11 3 9 8 3-8 3-3 9-3-9-8-3 8-3Z" fill="#e8a43a"/>
+        </svg>
+        <div class="guideNote">
+          <b>由你选择存放位置</b>
+          <p>本机保留资料，配对电脑通过所选目录交换加密文件。跨电脑传送需要同步客户端在两端正常工作。</p>
+        </div>
+      </div>
+      <form id="wizard" autocomplete="off">
+        <fieldset id="steps">
+          <legend>1　这台电脑如何使用知识库？</legend>
+          <div class="modes">
+            <label><input type="radio" name="mode" id="create" value="create" checked><span>新建知识库<small>这是第一台电脑</small></span></label>
+            <label><input type="radio" name="mode" id="join" value="join"><span>加入已有知识库<small>已有其他电脑接入</small></span></label>
+          </div>
+          <label for="path" class="step">2　选择本地同步目录</label>
+          <div class="inputRow">
+            <input id="path" required placeholder="选择文件夹或粘贴完整路径" spellcheck="false" aria-describedby="pathHint">
+            <button type="button" id="choose">选择文件夹</button>
+          </div>
+          <p id="pathHint">程序会在这里新建 OpenKnowledge-Beta 子目录。请勿选择包含私人资料的目录作为共享空间。</p>
+          <div id="joining" hidden>
+            <label for="code" class="step">3　输入配对码</label>
+            <input id="code" type="password" autocomplete="one-time-code" spellcheck="false" disabled aria-describedby="pairHint">
+            <p id="pairHint">在另一台电脑的面板里点“查看配对码”。请勿发送到聊天或存入同步目录。</p>
+          </div>
+          <div class="privacy">
+            <b>安装前请确认</b>
+            <p>安装会把程序复制到本机，并设置当前用户登录自启。后台定期读取 Codex 插件缓存和工具元数据，交换编号、版本和指纹，未知名称用匿名编号代替。已核准的 7zr 可随目录加密传送。请勿填写凭据或业务数据。</p>
+          </div>
+          <button type="submit" id="install" class="primary">安装并新建知识库</button>
+        </fieldset>
+      </form>
+    </section>
+    <section id="dashboard" aria-labelledby="overview" hidden>
+      <div class="row intro">
+        <div><h1 id="overview">同步概览</h1><p id="stamp"></p></div>
+        <div class="actions"><button id="pause">暂停同步</button><button id="pair" class="primary">查看配对码</button></div>
+      </div>
+      <div id="issues" class="alert" role="alert" hidden></div>
+      <section class="panel overview">
+        <div class="activity">
+          <h2 id="activity"></h2>
+          <p id="startup"></p>
+          <p id="folder"></p>
+        </div>
+        <dl>
+          <div><dt>本轮投递</dt><dd id="sent"></dd></div>
+          <div><dt>收到</dt><dd id="received"></dd></div>
+          <div><dt>应用</dt><dd id="applied"></dd></div>
+          <div><dt>拦截</dt><dd id="blocked"></dd></div>
+        </dl>
+      </section>
+      <div class="layout">
+        <section class="panel library" aria-label="资料与待办">
+          <nav aria-label="查看内容">
+            <button data-tab="items" aria-current="page">资料库<span></span></button>
+            <button data-tab="tasks">工具待办<span></span></button>
+            <button data-tab="conflicts">冲突<span></span></button>
+          </nav>
+          <div id="toolbar">
+            <div class="filters" aria-label="资料分类">
+              <button data-kind="agent">Agent</button>
+              <button data-kind="memory">长期记忆</button>
+              <button data-kind="skill">Skill</button>
+              <button data-kind="tool">工具</button>
+              <button data-kind="plugin">插件</button>
+            </div>
+            <div class="inputRow">
+              <input id="search" type="search" aria-label="搜索本类资料" placeholder="搜索编号或状态" autocomplete="off">
+              <button id="newEntry" class="primary">新增资料</button>
+            </div>
+          </div>
+          <p id="hint"></p>
+          <div id="list"></div>
+        </section>
+        <aside>
+          <section class="panel box">
+            <h2>已接入设备 <span id="deviceCount"></span></h2>
+            <p>显示最近一次清单变化。目录投递后，对端可能还没收到。</p>
+            <ul id="devices"></ul>
+            <button id="verify">发起双机核对</button>
+            <p id="proof"></p>
+          </section>
+          <section class="panel box">
+            <h2>接入 Codex</h2>
+            <p id="skillHint"></p>
+            <button id="skill">安装接入 Skill</button>
+          </section>
+          <section class="panel box">
+            <h2>7zr <span>26.06</span></h2>
+            <p id="tool"></p>
+            <p>本机和对端均无可用副本时，请从<a href="https://www.7-zip.org/download.html" target="_blank" rel="noopener noreferrer">官网下载</a>后在弹窗中选择 7zr.exe。</p>
+            <button id="restore">恢复并核验工具</button>
+          </section>
+        </aside>
+      </div>
+      <footer class="row">
+        <div><b>本机设置</b><p>关闭页面不会暂停后台。双击 Start.cmd 可重新打开面板。</p></div>
+        <button id="rollback" class="danger">安全回退</button>
+      </footer>
+    </section>
+  </main>
+  <dialog id="editor" aria-labelledby="editTitle">
+    <form id="draft" autocomplete="off">
+      <h2 id="editTitle"></h2>
+      <p>内容仅存入专用资料库并与配对设备同步。请勿填写密码、密钥、路径或私人业务资料。</p>
+      <fieldset>
+        <label>分类<select id="kind"><option value="agent">Agent</option><option value="memory">长期记忆</option><option value="skill">Skill</option></select></label>
+        <label>编号<input id="id" required pattern="[a-z][a-z0-9\-]{0,39}" maxlength="40" placeholder="例如 travel-notes" aria-describedby="idHint" spellcheck="false"></label>
+        <small id="idHint">以小写英文字母开头，只能使用小写字母、数字和短横线，最长 40 个字符。</small>
+        <label>正文<textarea id="content" required maxlength="4000" rows="6"></textarea></label>
+      </fieldset>
+      <div class="alert" role="alert" id="editError" hidden></div>
+      <div class="actions"><button type="button" data-close>取消</button><button type="submit" id="save" class="primary">保存资料</button></div>
+    </form>
+  </dialog>
+  <dialog id="confirmation" aria-labelledby="confirmTitle">
+    <h2 id="confirmTitle"></h2><p id="confirmText"></p>
+    <div class="actions"><button data-close autofocus>取消</button><button id="confirm" class="primary">确认</button></div>
+  </dialog>
+  <dialog id="secret" aria-labelledby="codeTitle">
+    <h2 id="codeTitle">配对码</h2>
+    <p>只在你信任的另一台电脑上输入。持有码的人可以读写这个知识库，请勿截图、转发或保存在同步目录。</p>
+    <div id="pairCode" dir="ltr" translate="no"></div>
+    <p>本窗口将在 60 秒后隐藏配对码，码本身仍有效。</p>
+    <div class="actions"><button data-close class="primary" autofocus>隐藏配对码</button></div>
+  </dialog>
+</body>
+</html>
